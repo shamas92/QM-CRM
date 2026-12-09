@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+vendor/** linguist-vendored
+node_modules/** linguist-vendored
+public/build/** linguist-generated
