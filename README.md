@@ -2,6 +2,10 @@
 
 A Laravel 9 web application for quality-management workflows. The code includes screens and models for product defects, feedback, and resolutions, plus account registration/login flows and dashboard pages. Its controllers and routes indicate an in-progress application rather than a fully documented, production-ready CRM.
 
+> **Status:** in-progress legacy application. Do not deploy as-is or use with real data until authentication, authorization, dependency updates, and domain migrations have been completed and reviewed.
+
+![QM-CRM defect workflow](docs/images/qm-crm-defects.jpg)
+
 ## Stack
 
 - PHP 8.0.2+
