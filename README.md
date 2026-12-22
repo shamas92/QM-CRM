@@ -26,7 +26,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Edit `.env` with your local database name, username, and password. Create the database, then initialize the schema if migrations are available:
+Edit `.env` with your local database name, username, and password. Create that database in MySQL first, then run the migrations:
 
 ```bash
 php artisan migrate
@@ -35,6 +35,8 @@ php artisan serve
 ```
 
 Open the local URL printed by `php artisan serve`. During frontend development, run `npm run dev` in a second terminal.
+
+Note what `php artisan migrate` does and does not do here: the repository only contains Laravel's default migrations (users, password resets, failed jobs, personal access tokens). There are no migrations for the defect, feedback, or resolution tables, so those screens need tables that this repository does not create. See "Known limits" below.
 
 ## Main areas
 
@@ -46,6 +48,16 @@ Open the local URL printed by `php artisan serve`. During frontend development, 
 - **UI themes:** routes are available under `/light-menu` and `/dark-menu`
 
 Inspect `routes/theme-routes.php`, `app/Http/Controllers/`, `app/Models/`, `database/migrations/`, and `resources/views/` for the implementation. Confirm migrations and authentication/authorization rules before using the app with real data.
+
+## Known limits
+
+Verified against the code in this repository:
+
+- **No domain migrations.** `database/migrations/` contains only the four default Laravel migrations. The `defect`, `feedback`, and `resolution` models have no migrations, so a fresh database cannot serve those screens until the tables are created by hand. Their exact schema is not recorded in this repository.
+- **Signup is broken on a fresh database.** Registration validates and writes a `phone` column (`app/Http/Controllers/userController.php`), but the users migration does not create one.
+- **Almost no route protection.** Apart from Laravel's default Sanctum `/user` API route, only one web route uses the `auth` middleware; the defect, feedback, and resolution routes do not. Do not expose this app publicly as-is.
+- **Tests are placeholders.** `tests/` contains only Laravel's default `ExampleTest` files; there are no tests for the defect, feedback, resolution, or account flows.
+- **Dependencies are old.** Laravel 9 and the pinned packages in `composer.lock` / `package-lock.json` have not been updated; expect known-vulnerability warnings from Composer and npm audits.
 
 ## Security
 
